@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from 'next';
+import { withCors } from '@/utils/cors';
 import { components } from '@/common';
 import { ApiType } from '@server/repositories/apiHistoryRepository';
 import * as Errors from '@/apollo/server/utils/error';
@@ -38,10 +39,7 @@ interface RunSqlRequest {
   limit?: number;
 }
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse,
-) {
+const runSqlHandler = async (req: NextApiRequest, res: NextApiResponse) => {
   const { sql, threadId, limit = 1000 } = req.body as RunSqlRequest;
   const startTime = Date.now();
   let project;
@@ -129,4 +127,6 @@ export default async function handler(
       logger,
     });
   }
-}
+};
+
+export default withCors(runSqlHandler);

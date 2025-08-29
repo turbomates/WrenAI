@@ -1,5 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { components } from '@/common';
+import { withCors } from '@/utils/cors';
 import { ApiType } from '@server/repositories/apiHistoryRepository';
 import { AskResult, WrenAILanguage } from '@/apollo/server/models/adaptor';
 import * as Errors from '@/apollo/server/utils/error';
@@ -35,10 +36,10 @@ interface GenerateSqlRequest {
   returnSqlDialect?: boolean;
 }
 
-export default async function handler(
+const generateSqlHandler = async (
   req: NextApiRequest,
   res: NextApiResponse,
-) {
+) => {
   const {
     question,
     threadId,
@@ -163,4 +164,6 @@ export default async function handler(
       logger,
     });
   }
-}
+};
+
+export default withCors(generateSqlHandler);

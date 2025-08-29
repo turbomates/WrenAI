@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import { components } from '@/common';
 import { ThreadResponseAnswerStatus } from '@/apollo/server/services/askingService';
 import { TelemetryEvent } from '@/apollo/server/telemetry/telemetry';
+import { withCors } from '@/utils/cors';
 
 const { wrenAIAdaptor, askingService, telemetry } = components;
 
@@ -29,10 +30,10 @@ class ContentMap {
 
 const contentMap = new ContentMap();
 
-export default async function handler(
+const streamingAnswerHandler = async (
   req: NextApiRequest,
   res: NextApiResponse,
-) {
+) => {
   if (req.method !== 'GET') {
     res.status(405).json({ error: 'Method Not Allowed' });
     return;
@@ -159,4 +160,6 @@ export default async function handler(
     console.error(error);
     res.status(500).end();
   }
-}
+};
+
+export default withCors(streamingAnswerHandler);

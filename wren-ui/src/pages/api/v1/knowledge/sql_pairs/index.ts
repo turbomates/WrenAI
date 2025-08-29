@@ -1,5 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { components } from '@/common';
+import { withCors } from '@/utils/cors';
 import { ApiType } from '@server/repositories/apiHistoryRepository';
 import {
   ApiError,
@@ -98,10 +99,7 @@ const handleCreateSqlPair = async (
   });
 };
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse,
-) {
+const sqlPairsHandler = async (req: NextApiRequest, res: NextApiResponse) => {
   const startTime = Date.now();
   let project;
 
@@ -135,4 +133,6 @@ export default async function handler(
       logger,
     });
   }
-}
+};
+
+export default withCors(sqlPairsHandler);
