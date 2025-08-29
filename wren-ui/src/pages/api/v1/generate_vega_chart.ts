@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from 'next';
+import { withCors } from '@/utils/cors';
 import { components } from '@/common';
 import { ApiType } from '@server/repositories/apiHistoryRepository';
 import * as Errors from '@/apollo/server/utils/error';
@@ -50,10 +51,10 @@ interface GenerateVegaSpecRequest {
   sampleSize?: number;
 }
 
-export default async function handler(
+const generateVegaChartHandler = async (
   req: NextApiRequest,
   res: NextApiResponse,
-) {
+) => {
   const {
     question,
     sql,
@@ -197,4 +198,6 @@ export default async function handler(
       startTime,
     });
   }
-}
+};
+
+export default withCors(generateVegaChartHandler);

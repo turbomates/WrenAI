@@ -1,5 +1,6 @@
 import { NextApiRequest, NextApiResponse } from 'next';
 import { components } from '@/common';
+import { withCors } from '@/utils/cors';
 import { ApiType } from '@server/repositories/apiHistoryRepository';
 import * as Errors from '@/apollo/server/utils/error';
 import { v4 as uuidv4 } from 'uuid';
@@ -41,10 +42,7 @@ interface AskRequest {
   threadId?: string;
 }
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse,
-) {
+const askHandler = async (req: NextApiRequest, res: NextApiResponse) => {
   const { question, sampleSize, language, threadId } = req.body as AskRequest;
   const startTime = Date.now();
   let project;
@@ -318,4 +316,6 @@ export default async function handler(
       logger,
     });
   }
-}
+};
+
+export default withCors(askHandler);

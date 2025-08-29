@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from 'next';
+import { withCors } from '@/utils/cors';
 import { components } from '@/common';
 import { ApiType } from '@server/repositories/apiHistoryRepository';
 import * as Errors from '@/apollo/server/utils/error';
@@ -32,10 +33,10 @@ logger.level = 'debug';
 const { apiHistoryRepository, projectService, deployService, wrenAIAdaptor } =
   components;
 
-export default async function handler(
+const streamGenerateSqlHandler = async (
   req: NextApiRequest,
   res: NextApiResponse,
-) {
+) => {
   const { question, language, threadId } = req.body as AsyncAskRequest;
   const startTime = Date.now();
   let project;
@@ -198,4 +199,6 @@ export default async function handler(
     );
     endStream(res, threadId || uuidv4(), startTime);
   }
-}
+};
+
+export default withCors(streamGenerateSqlHandler);

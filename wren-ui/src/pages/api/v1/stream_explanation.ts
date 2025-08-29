@@ -1,12 +1,13 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { components } from '@/common';
+import { withCors } from '@/utils/cors';
 
 const { wrenAIAdaptor } = components;
 
-export default async function handler(
+const streamExplanationHandler = async (
   req: NextApiRequest,
   res: NextApiResponse,
-) {
+) => {
   res.setHeader('Content-Type', 'text/event-stream');
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');
@@ -39,4 +40,6 @@ export default async function handler(
     console.error(error);
     res.status(500).json({ error: error.message });
   }
-}
+};
+
+export default withCors(streamExplanationHandler);

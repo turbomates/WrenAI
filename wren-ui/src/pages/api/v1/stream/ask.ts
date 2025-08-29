@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from 'next';
+import { withCors } from '@/utils/cors';
 import { components } from '@/common';
 import { ApiType } from '@server/repositories/apiHistoryRepository';
 import * as Errors from '@/apollo/server/utils/error';
@@ -92,10 +93,7 @@ const sendContentBlockStop = (res: NextApiResponse) => {
   sendSSEEvent(res, contentBlockStopEvent);
 };
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse,
-) {
+const streamAskHandler = async (req: NextApiRequest, res: NextApiResponse) => {
   const { question, sampleSize, language, threadId } =
     req.body as AsyncAskRequest;
   const startTime = Date.now();
@@ -471,4 +469,6 @@ export default async function handler(
     );
     endStream(res, threadId || uuidv4(), startTime);
   }
-}
+};
+
+export default withCors(streamAskHandler);

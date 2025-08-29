@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from 'next';
+import { withCors } from '@/utils/cors';
 import { components } from '@/common';
 import { ApiType } from '@server/repositories/apiHistoryRepository';
 import * as Errors from '@/apollo/server/utils/error';
@@ -32,10 +33,10 @@ interface GenerateSummaryRequest {
   threadId?: string;
 }
 
-export default async function handler(
+const generateSummaryHandler = async (
   req: NextApiRequest,
   res: NextApiResponse,
-) {
+) => {
   const { question, sql, sampleSize, language, threadId } =
     req.body as GenerateSummaryRequest;
   const startTime = Date.now();
@@ -196,4 +197,6 @@ export default async function handler(
       logger,
     });
   }
-}
+};
+
+export default withCors(generateSummaryHandler);
